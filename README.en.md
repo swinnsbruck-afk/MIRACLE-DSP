@@ -4,7 +4,7 @@
 
 Made by ESS76. 8-bit sample player modelled on the Ensoniq Mirage.
 
-Instrument plugin (VST3, AU, standalone) for macOS, built with JUCE 8. Manuals and documentation are in `Release/MIRACLE DSP 1.4.0/`, in English and German. [Deutsche README](README.md)
+Instrument plugin (VST3, AU, standalone) for macOS and Windows (AU macOS only), built with JUCE 8. Manuals and documentation are in `Release/MIRACLE DSP 1.4.0/`, in English and German. [Deutsche README](README.md)
 
 Download: https://github.com/swinnsbruck-afk/MIRACLE-DSP/releases
 
@@ -22,6 +22,8 @@ Project page: https://www.76ideen.com/miracle-dsp.html#top
 
 ## Installation
 
+### macOS
+
 The build copies the plugins automatically to:
 
 - `~/Library/Audio/Plug-Ins/VST3/MIRACLE DSP.vst3`
@@ -29,7 +31,18 @@ The build copies the plugins automatically to:
 
 The standalone app is at `~/Developer/MiracleDSP-build/MiracleDSP_artefacts/Release/Standalone/MIRACLE DSP.app`.
 
+### Windows
+
+Ready-made builds are available as the artifact "MIRACLE-DSP-Windows-x64" from the GitHub Actions workflow "Windows build".
+
+- Copy `MIRACLE DSP.vst3` to `C:\Program Files\Common Files\VST3\` (requires admin rights).
+- `MIRACLE DSP.exe` is the standalone app and runs directly.
+
+The builds are unsigned. Windows SmartScreen warns on first launch: "More info" → "Run anyway".
+
 ## Building
+
+### macOS
 
 Requirements: Xcode, CMake (`pip3 install --user cmake`), JUCE 8.0.10 at `~/Developer/JUCE`:
 
@@ -45,6 +58,17 @@ cmake --build ~/Developer/MiracleDSP-build -j8
 
 The build directory is deliberately outside iCloud. For Intel Macs, also pass `-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"`. `Release/build_installer.sh` creates the installer and DMG from a universal build.
 
+### Windows
+
+Requirements: Visual Studio 2022 with "Desktop development with C++", CMake, JUCE 8.0.10.
+
+```
+cmake -B build -G "Visual Studio 17 2022" -A x64 -DJUCE_PATH=C:/path/to/JUCE -DMIRACLE_COPY_PLUGIN=OFF
+cmake --build build --config Release --target MiracleDSP_VST3 MiracleDSP_Standalone
+```
+
+Alternatively the GitHub Actions workflow "Windows build" builds both automatically (start it manually or push a `v*` tag).
+
 ## Choosing sounds
 
 1. On the keypad under LOAD, press `Upper` or `Lower` and choose a folder or file, or drag either one onto the plugin. The plugin searches the folder and all subfolders for WAV, AIFF, FLAC, OGG and MP3 (up to 5000 files).
@@ -55,7 +79,7 @@ Each sound plays across the whole half. The root note comes from the file metada
 
 All controls are in the `EDIT PANEL` (key at the top right). Parameters can also be selected on the keypad: type the number, then `On/▲`, `Off/▼` or value + `Enter`. For the next parameter press `Param` first, for program selection press `Cancel` first.
 
-**Saving settings:** the DAW project stores all parameters, both folders, the selected sound per half and the 4 programs per half. New instances automatically load the most recently used folders and sounds (`~/Library/Application Support/MIRACLE DSP/`).
+**Saving settings:** the DAW project stores all parameters, both folders, the selected sound per half and the 4 programs per half. New instances automatically load the most recently used folders and sounds (macOS: `~/Library/Application Support/MIRACLE DSP/`, Windows: `%APPDATA%\MIRACLE DSP\`).
 
 ## Features modelled on the original
 

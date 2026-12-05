@@ -12,6 +12,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(JUCE_PATH "$ENV{HOME}/Developer/JUCE" CACHE PATH "Path to the JUCE framework")
 add_subdirectory(${JUCE_PATH} ${CMAKE_BINARY_DIR}/JUCE)
 
+# AU exists only on macOS; Windows builds VST3 + Standalone
+if(APPLE)
+    set(MIRACLE_FORMATS AU VST3 Standalone)
+else()
+    set(MIRACLE_FORMATS VST3 Standalone)
+endif()
+# CI turns this off (copying to system plugin folders needs admin on Windows)
+option(MIRACLE_COPY_PLUGIN "Copy plugin to system folder after build" ON)
+
 juce_add_plugin(MiracleDSP
     COMPANY_NAME "ESS76"
     BUNDLE_ID com.ess76.miracledsp
@@ -20,10 +29,10 @@ juce_add_plugin(MiracleDSP
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
-    COPY_PLUGIN_AFTER_BUILD TRUE
+    COPY_PLUGIN_AFTER_BUILD ${MIRACLE_COPY_PLUGIN}
     PLUGIN_MANUFACTURER_CODE Ess7
     PLUGIN_CODE Mdsp
-    FORMATS AU VST3 Standalone
+    FORMATS ${MIRACLE_FORMATS}
     AU_MAIN_TYPE kAudioUnitType_MusicDevice
     VST3_CATEGORIES Instrument Sampler
     PRODUCT_NAME "MIRACLE DSP")
