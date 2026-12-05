@@ -15,7 +15,7 @@ jobs:
         run: git clone --depth 1 --branch 8.0.10 https://github.com/juce-framework/JUCE.git "${{ runner.temp }}/JUCE"
 
       - name: Configure
-        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DJUCE_PATH="${{ runner.temp }}/JUCE" -DMIRACLE_COPY_PLUGIN=OFF
+        run: cmake -B build " -A x64 -DJUCE_PATH="${{ runner.temp }}/JUCE" -DMIRACLE_COPY_PLUGIN=OFF
 
       - name: Build VST3 + Standalone
         run: cmake --build build --config Release --target MiracleDSP_VST3 MiracleDSP_Standalone
